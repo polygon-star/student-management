@@ -21,6 +21,7 @@ public class StudentController {
 
     // CREATE
     // POST /api/students
+    // requestBody + validation
     @PostMapping
     public ResponseEntity<StudentDto> createStudent(
             @Valid @RequestBody StudentDto studentDto) {
@@ -36,6 +37,7 @@ public class StudentController {
 
     // GET BY ID
     // GET /api/students/{id}
+    // pathvariable
     @GetMapping("/{id}")
     public ResponseEntity<StudentDto> getStudentById(
             @PathVariable Long id) {
@@ -55,6 +57,16 @@ public class StudentController {
                 studentService.getAllStudents();
 
         return ResponseEntity.ok(students);
+    }
+
+    // GET BY email
+    // GET /api/students/search?email=test@example.com
+    // requestParam
+    @GetMapping("/search")
+    public ResponseEntity<StudentDto> getStudentByEmail(
+            @RequestParam String email) {
+
+        return ResponseEntity.ok(studentService.getStudentByEmail(email));
     }
 
     // UPDATE
